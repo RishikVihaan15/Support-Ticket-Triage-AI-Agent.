@@ -1,0 +1,231 @@
+AI Chat Transcript – HackerRank Orchestrate Submission
+
+Candidate: Rishik Vihaan
+
+--------------------------------------------------
+
+1. Problem Understanding
+
+I started by understanding the problem statement:
+- Build a support ticket triage agent
+- Classify tickets into product area and request type
+- Decide whether to reply or escalate
+- Use retrieval + rules-based decision making
+
+Clarified required outputs:
+- issue, subject, company
+- response
+- product_area
+- status (reply/escalate)
+- request_type
+- justification
+
+--------------------------------------------------
+
+2. Environment Setup
+
+I set up the project in VS Code.
+
+Issues faced:
+- Repository cloning confusion
+- Folder structure misunderstanding
+- Terminal command errors
+
+Fix:
+- Opened correct project folder in VS Code
+- Used integrated terminal instead of typing shortcuts like Ctrl+`
+
+Installed dependencies:
+pip install pandas scikit-learn
+
+--------------------------------------------------
+
+3. File Path Errors
+
+Issue:
+FileNotFoundError: support_tickets/support_tickets.csv
+
+Reason:
+Incorrect relative path and misplaced folder
+
+Fix:
+- Ensured folder structure:
+  project_root/
+    code/
+    support_tickets/
+    data/
+
+- Placed CSV files correctly inside support_tickets/
+
+--------------------------------------------------
+
+4. Running the Code
+
+Command used:
+python code/main.py
+
+Output generated successfully:
+support_tickets/output.csv
+
+--------------------------------------------------
+
+5. Permission Error
+
+Issue:
+PermissionError: output.csv
+
+Reason:
+File was open in Excel
+
+Fix:
+- Closed Excel file
+- Re-ran script successfully
+
+--------------------------------------------------
+
+6. Core Logic Design
+
+Agent pipeline:
+- Input query = issue + subject
+- Classify domain
+- Classify request type
+- Retrieve relevant documents
+- Apply escalation rules
+- Generate response
+
+--------------------------------------------------
+
+7. Classification Improvements
+
+Initial issue:
+Request types were inconsistent
+
+Improved classify_request_type:
+
+Categories:
+- Billing
+- Fraud/Security
+- Account Access
+- Assessment Support
+- Technical Issue
+- General Support
+
+Also improved domain classification:
+- HackerRank
+- Claude
+- Visa
+- General
+
+--------------------------------------------------
+
+8. Escalation Logic Improvements
+
+Initial problem:
+Too many cases were escalated
+
+Refined rules:
+
+HIGH RISK (always escalate):
+- fraud
+- stolen
+- identity theft
+- unauthorized transaction
+- security vulnerability
+
+SAFE (always reply):
+- how to
+- remove
+- update
+- certificate
+- subscription
+- reschedule
+- apply
+- practice
+- help
+- settings
+
+Special fix:
+"dispute charge" incorrectly escalated → forced reply
+
+Condition added:
+if "dispute charge" in query:
+    return False
+
+--------------------------------------------------
+
+9. Justification Logic
+
+Improved justification clarity:
+
+Escalate cases:
+- Fraud → "Potential fraud or security issue requiring human intervention."
+- Billing → "Financial or billing issue requiring verification."
+- Other → "Insufficient or sensitive request requiring human support."
+
+Reply cases:
+- "Answer generated using relevant support documentation with sufficient confidence."
+
+--------------------------------------------------
+
+10. Output Verification
+
+Checked output.csv:
+- Correct product_area classification
+- Clean request_type labels
+- Balanced reply vs escalate decisions
+- Justifications aligned with decisions
+
+--------------------------------------------------
+
+11. Packaging Issues
+
+Initial mistake:
+- Uploaded only code.zip (incorrect)
+
+Fix:
+- Zipped entire project folder
+
+Final structure:
+hackerrank-orchestrate-may26-main/
+  code/
+  support_tickets/
+  data/
+  README.md
+  log.txt
+
+Removed:
+- __pycache__
+- nested zip files
+
+--------------------------------------------------
+
+12. AI Assistance Usage
+
+AI was used for:
+- Debugging path issues
+- Fixing Python errors
+- Improving classification logic
+- Refining escalation rules
+- Structuring final submission
+
+All decisions were reviewed and manually verified.
+
+--------------------------------------------------
+
+13. Learning Outcome
+
+Through this process I learned:
+- Importance of correct project structure
+- Debugging file path issues in Python
+- Designing rule-based decision systems
+- Balancing automation vs escalation
+- Effective use of AI as a development assistant
+
+--------------------------------------------------
+
+Final Status:
+- Code runs successfully
+- Output generated correctly
+- Submission files prepared
+
+--------------------------------------------------
